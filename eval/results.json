@@ -1,0 +1,264 @@
+{
+  "summary": {
+    "total_questions": 25,
+    "execution_successes": 25,
+    "execution_success_rate_pct": 100.0,
+    "verifiable_questions": 25,
+    "actually_correct": 25,
+    "true_accuracy_pct": 100.0,
+    "questions_needing_self_correction": 0,
+    "avg_attempts_per_question": 1.0
+  },
+  "results": [
+    {
+      "id": 1,
+      "question": "How many customers are there in total?",
+      "sql": "SELECT COUNT(customer_id) FROM customers",
+      "executed_successfully": true,
+      "correct": true,
+      "attempts": 1,
+      "answer": "There are 200 customers in total.",
+      "error": null
+    },
+    {
+      "id": 2,
+      "question": "Which region has the most customers?",
+      "sql": "SELECT region, COUNT(customer_id) \nFROM customers \nGROUP BY region \nORDER BY COUNT(customer_id) DESC \nLIMIT 1",
+      "executed_successfully": true,
+      "correct": true,
+      "attempts": 1,
+      "answer": "The North region has the most customers, with 49 customers.",
+      "error": null
+    },
+    {
+      "id": 3,
+      "question": "What is the average price of products in the Electronics category?",
+      "sql": "SELECT AVG(price) FROM products WHERE category = 'Electronics'",
+      "executed_successfully": true,
+      "correct": true,
+      "attempts": 1,
+      "answer": "The average price of products in the Electronics category is $240.18.",
+      "error": null
+    },
+    {
+      "id": 4,
+      "question": "Which product category has the highest average price?",
+      "sql": "SELECT category, AVG(price) \nFROM products \nGROUP BY category \nORDER BY AVG(price) DESC \nLIMIT 1",
+      "executed_successfully": true,
+      "correct": true,
+      "attempts": 1,
+      "answer": "The product category with the highest average price is Books, with an average price of $340.58.",
+      "error": null
+    },
+    {
+      "id": 5,
+      "question": "How many orders have the status 'completed'?",
+      "sql": "SELECT COUNT(order_id) FROM orders WHERE status = 'completed'",
+      "executed_successfully": true,
+      "correct": true,
+      "attempts": 1,
+      "answer": "There are 1021 orders with the status 'completed'.",
+      "error": null
+    },
+    {
+      "id": 6,
+      "question": "How many orders were cancelled?",
+      "sql": "SELECT COUNT(order_id) FROM orders WHERE status = 'cancelled'",
+      "executed_successfully": true,
+      "correct": true,
+      "attempts": 1,
+      "answer": "166 orders were cancelled.",
+      "error": null
+    },
+    {
+      "id": 7,
+      "question": "Which region generated the highest revenue from completed orders?",
+      "sql": "SELECT c.region, SUM(oi.quantity * p.price) AS revenue \nFROM customers c \nJOIN orders o ON c.customer_id = o.customer_id \nJOIN order_items oi ON o.order_id = oi.order_id \nJOIN products p ON oi.product_id = p.product_id \nWHERE o.status = 'completed' \nGROUP BY c.region \nORDER BY revenue DESC \nLIMIT 1",
+      "executed_successfully": true,
+      "correct": true,
+      "attempts": 1,
+      "answer": "The East region generated the highest revenue from completed orders, with a total of $425,244.79.",
+      "error": null
+    },
+    {
+      "id": 8,
+      "question": "Which region generated the lowest revenue from completed orders?",
+      "sql": "SELECT c.region, SUM(oi.quantity * p.price) AS revenue\nFROM customers c\nJOIN orders o ON c.customer_id = o.customer_id\nJOIN order_items oi ON o.order_id = oi.order_id\nJOIN products p ON oi.product_id = p.product_id\nWHERE o.status = 'completed'\nGROUP BY c.region\nORDER BY revenue ASC\nLIMIT 1",
+      "executed_successfully": true,
+      "correct": true,
+      "attempts": 1,
+      "answer": "The West region generated the lowest revenue from completed orders, with a total of $319,936.01.",
+      "error": null
+    },
+    {
+      "id": 9,
+      "question": "What is the total revenue across all completed orders?",
+      "sql": "SELECT SUM(oi.quantity * p.price) \nFROM orders o \nJOIN order_items oi ON o.order_id = oi.order_id \nJOIN products p ON oi.product_id = p.product_id \nWHERE o.status = 'completed'",
+      "executed_successfully": true,
+      "correct": true,
+      "attempts": 1,
+      "answer": "The total revenue across all completed orders is $1,876,914.34.",
+      "error": null
+    },
+    {
+      "id": 10,
+      "question": "Which customer has placed the most orders?",
+      "sql": "SELECT c.name, COUNT(o.order_id) \nFROM customers c \nJOIN orders o ON c.customer_id = o.customer_id \nGROUP BY c.name \nORDER BY COUNT(o.order_id) DESC \nLIMIT 1",
+      "executed_successfully": true,
+      "correct": true,
+      "attempts": 1,
+      "answer": "Customer_38 has placed the most orders, with a total of 17 orders.",
+      "error": null
+    },
+    {
+      "id": 11,
+      "question": "What is the top 5 best-selling products by quantity sold?",
+      "sql": "SELECT p.name, SUM(oi.quantity) AS total_quantity_sold\nFROM order_items oi\nJOIN orders o ON oi.order_id = o.order_id\nJOIN products p ON oi.product_id = p.product_id\nWHERE o.status = 'completed'\nGROUP BY p.name\nORDER BY total_quantity_sold DESC\nLIMIT 5",
+      "executed_successfully": true,
+      "correct": true,
+      "attempts": 1,
+      "answer": "The top 5 best-selling products by quantity sold are Sports_Product_6 with 182 units, Apparel_Product_33 with 175 units, Sports_Product_54 with 166 units, Sports_Product_30 with 163 units, and Home & Kitchen_Product_45 with 162 units. These products sold a total of 848 units combined.",
+      "error": null
+    },
+    {
+      "id": 12,
+      "question": "What percentage of all orders were returned?",
+      "sql": "SELECT CAST(SUM(CASE WHEN status = 'returned' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(order_id) FROM orders",
+      "executed_successfully": true,
+      "correct": true,
+      "attempts": 1,
+      "answer": "11.27% of all orders were returned.",
+      "error": null
+    },
+    {
+      "id": 13,
+      "question": "How many products exist in each category?",
+      "sql": "SELECT category, COUNT(product_id) FROM products GROUP BY category",
+      "executed_successfully": true,
+      "correct": true,
+      "attempts": 1,
+      "answer": "There are 16 products in the Apparel category, 6 in Books, 15 in Electronics, 11 in Home & Kitchen, and 12 in Sports. The categories have a total of 60 products across them.",
+      "error": null
+    },
+    {
+      "id": 14,
+      "question": "What is the total number of items sold across all orders?",
+      "sql": "SELECT SUM(quantity) FROM order_items",
+      "executed_successfully": true,
+      "correct": true,
+      "attempts": 1,
+      "answer": "The total number of items sold across all orders is 11,230.",
+      "error": null
+    },
+    {
+      "id": 15,
+      "question": "Which category generates the most revenue from completed orders?",
+      "sql": "SELECT p.category, SUM(p.price * oi.quantity) AS revenue \nFROM order_items oi \nJOIN orders o ON oi.order_id = o.order_id \nJOIN products p ON oi.product_id = p.product_id \nWHERE o.status = 'completed' \nGROUP BY p.category \nORDER BY revenue DESC \nLIMIT 1",
+      "executed_successfully": true,
+      "correct": true,
+      "attempts": 1,
+      "answer": "The Apparel category generates the most revenue from completed orders, with a total of $523,240.75.",
+      "error": null
+    },
+    {
+      "id": 16,
+      "question": "How many customers signed up in 2024?",
+      "sql": "SELECT COUNT(customer_id) FROM customers WHERE STRFTIME('%Y', signup_date) = '2024'",
+      "executed_successfully": true,
+      "correct": true,
+      "attempts": 1,
+      "answer": "149 customers signed up in 2024.",
+      "error": null
+    },
+    {
+      "id": 17,
+      "question": "What is the average number of items per order?",
+      "sql": "SELECT AVG(total_items) \nFROM (\n  SELECT order_id, SUM(quantity) AS total_items \n  FROM order_items \n  GROUP BY order_id\n)",
+      "executed_successfully": true,
+      "correct": true,
+      "attempts": 1,
+      "answer": "The average number of items per order is 7.49.",
+      "error": null
+    },
+    {
+      "id": 18,
+      "question": "Which 3 customers have spent the most money on completed orders?",
+      "sql": "SELECT c.name, SUM(oi.quantity * p.price) AS total_spent\nFROM customers c\nJOIN orders o ON c.customer_id = o.customer_id\nJOIN order_items oi ON o.order_id = oi.order_id\nJOIN products p ON oi.product_id = p.product_id\nWHERE o.status = 'completed'\nGROUP BY c.name\nORDER BY total_spent DESC\nLIMIT 3",
+      "executed_successfully": true,
+      "correct": true,
+      "attempts": 1,
+      "answer": "The top 3 customers who have spent the most money are Customer_28 with $32,983.86, Customer_168 with $26,340.01, and Customer_93 with $21,928.26. These customers have spent the most on completed orders.",
+      "error": null
+    },
+    {
+      "id": 19,
+      "question": "How many orders are still pending?",
+      "sql": "SELECT COUNT(order_id) FROM orders WHERE status = 'pending'",
+      "executed_successfully": true,
+      "correct": true,
+      "attempts": 1,
+      "answer": "There are 144 orders that are still pending.",
+      "error": null
+    },
+    {
+      "id": 20,
+      "question": "What is the most expensive product in the Sports category?",
+      "sql": "SELECT name, price \nFROM products \nWHERE category = 'Sports' \nORDER BY price DESC \nLIMIT 1",
+      "executed_successfully": true,
+      "correct": true,
+      "attempts": 1,
+      "answer": "The most expensive product in the Sports category is Sports_Product_4, which costs $492.01.",
+      "error": null
+    },
+    {
+      "id": 21,
+      "question": "How many distinct products has the customer with the most orders purchased?",
+      "sql": "SELECT COUNT(DISTINCT T2.product_id) \nFROM orders AS T1 \nJOIN order_items AS T2 ON T1.order_id = T2.order_id \nWHERE T1.customer_id = (SELECT customer_id \n                          FROM orders \n                          GROUP BY customer_id \n                          ORDER BY COUNT(order_id) DESC \n                          LIMIT 1)",
+      "executed_successfully": true,
+      "correct": true,
+      "attempts": 1,
+      "answer": "The customer with the most orders has purchased 35 distinct products.",
+      "error": null
+    },
+    {
+      "id": 22,
+      "question": "What is the monthly order count trend for 2024?",
+      "sql": "SELECT \n    STRFTIME('%Y-%m', order_date) AS month, \n    COUNT(order_id) AS order_count\nFROM \n    orders\nWHERE \n    STRFTIME('%Y', order_date) = '2024'\nGROUP BY \n    STRFTIME('%Y-%m', order_date)\nORDER BY \n    month",
+      "executed_successfully": true,
+      "correct": true,
+      "attempts": 1,
+      "answer": "The monthly order count for 2024 ranges from 60 in September to 99 in both May and November. The total number of months with order counts above 80 is 5, with the highest being 99 orders.",
+      "error": null
+    },
+    {
+      "id": 23,
+      "question": "Which region has the highest number of returned orders?",
+      "sql": "SELECT c.region, COUNT(DISTINCT o.order_id) \nFROM customers c \nJOIN orders o ON c.customer_id = o.customer_id \nWHERE o.status = 'returned' \nGROUP BY c.region \nORDER BY COUNT(DISTINCT o.order_id) DESC \nLIMIT 1",
+      "executed_successfully": true,
+      "correct": true,
+      "attempts": 1,
+      "answer": "The East region has the highest number of returned orders, with 39 orders.",
+      "error": null
+    },
+    {
+      "id": 24,
+      "question": "What is the cheapest product in each category?",
+      "sql": "SELECT category, name, MIN(price) as cheapest_price \nFROM products \nGROUP BY category",
+      "executed_successfully": true,
+      "correct": true,
+      "attempts": 1,
+      "answer": "The cheapest product in each category is: Apparel ($103.79), Books ($178.08), Electronics ($6.76), Home & Kitchen ($23.94), and Sports ($8.87). The overall cheapest product is in the Electronics category, priced at $6.76.",
+      "error": null
+    },
+    {
+      "id": 25,
+      "question": "How many orders contain more than 3 distinct products?",
+      "sql": "SELECT COUNT(order_id) \nFROM (\n  SELECT order_id, COUNT(DISTINCT product_id) as num_products\n  FROM order_items\n  GROUP BY order_id\n  HAVING COUNT(DISTINCT product_id) > 3\n)",
+      "executed_successfully": true,
+      "correct": true,
+      "attempts": 1,
+      "answer": "There are 363 orders that contain more than 3 distinct products.",
+      "error": null
+    }
+  ]
+}
